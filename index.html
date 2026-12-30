@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf0">
+  <meta name="description" content="A little mystery for your daily routine.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Daily Suspects">
+  <meta property="og:description" content="A little mystery for your daily routine.">
+  <meta name="twitter:card" content="summary">
+  <title>Daily Suspects — a little mystery, every day</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M26.8 26.8 35.5 35.5' stroke='%23ff6b6b' stroke-width='5.2' stroke-linecap='round'/%3E%3Cpath d='M26.8 26.8 29.4 29.4' stroke='%23ffb703' stroke-width='5.2' stroke-linecap='round'/%3E%3Ccircle cx='17.5' cy='17.5' r='12.2' fill='%23efeafd' stroke='%235b46e8' stroke-width='3.6'/%3E%3Cpath d='M9.4 15.3A8.4 8.4 0 0 1 12.7 10.6' fill='none' stroke='%23ffffff' stroke-width='1.9' stroke-linecap='round'/%3E%3Cpath d='M13.9 14.6C13.9 11.8 15.6 10.6 17.7 10.6 19.9 10.6 21.4 11.9 21.4 13.8 21.4 15.6 20.1 16.4 18.8 17.1 17.9 17.6 17.5 18.1 17.5 19.3' fill='none' stroke='%23221c3a' stroke-width='2.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='17.5' cy='23.7' r='1.75' fill='%23ff6b6b'/%3E%3Cpath d='M33 2.5 34.2 5.8 37.5 7 34.2 8.2 33 11.5 31.8 8.2 28.5 7 31.8 5.8Z' fill='%23ffb703'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="puzzle.js"></script>
+  <script defer src="movies.js"></script>
+  <script defer src="avatars.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="opening" id="opening" role="region" aria-label="Opening animation" hidden>
+    <div class="opening-backdrop" aria-hidden="true"></div>
+    <div class="opening-art" aria-hidden="true">
+      <svg class="opening-stage" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <defs>
+          <radialGradient id="lens-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffd166" stop-opacity=".65"/>
+            <stop offset="62%" stop-color="#a5f3fc" stop-opacity=".28"/>
+            <stop offset="100%" stop-color="#a5f3fc" stop-opacity="0"/>
+          </radialGradient>
+          <g id="boot-print">
+            <ellipse cx="0" cy="-6" rx="6.5" ry="10.5"/>
+            <ellipse cx="0" cy="10" rx="5" ry="4.5"/>
+          </g>
+        </defs>
+        <g class="opening-trail-layer">
+          <g class="opening-prints" fill="#8b7cf6">
+            <g class="opening-print p1" transform="translate(96 536) rotate(54)"><use href="#boot-print"/></g>
+            <g class="opening-print p2" transform="translate(184 510) rotate(50) scale(-1 1)"><use href="#boot-print"/></g>
+            <g class="opening-print p3" transform="translate(256 452) rotate(48)"><use href="#boot-print"/></g>
+            <g class="opening-print p4" transform="translate(346 426) rotate(50) scale(-1 1)"><use href="#boot-print"/></g>
+            <g class="opening-print p5" transform="translate(420 364) rotate(52)"><use href="#boot-print"/></g>
+            <g class="opening-print p6" transform="translate(512 336) rotate(52) scale(-1 1)"><use href="#boot-print"/></g>
+            <g class="opening-print p7" transform="translate(588 272) rotate(50)"><use href="#boot-print"/></g>
+            <g class="opening-print p8" transform="translate(682 244) rotate(52) scale(-1 1)"><use href="#boot-print"/></g>
+            <g class="opening-print p9" transform="translate(760 178) rotate(54)"><use href="#boot-print"/></g>
+            <g class="opening-print p10" transform="translate(856 144) rotate(56) scale(-1 1)"><use href="#boot-print"/></g>
+          </g>
+          <g class="opening-clue c1" transform="translate(298 404)"><path d="M0 -11 L2.8 -2.8 L11 0 L2.8 2.8 L0 11 L-2.8 2.8 L-11 0 L-2.8 -2.8 Z" fill="#ff6b6b"/></g>
+          <g class="opening-clue c2" transform="translate(590 248)"><circle r="15" fill="#ffffff" stroke="#e4dcf8" stroke-width="2.2"/><path d="M-3 -5 a4.5 4.5 0 1 1 6 4.2 c-2 1 -2.5 2 -2.5 3.8 m0 4 h.1" fill="none" stroke="#5b46e8" stroke-width="2.4" stroke-linecap="round"/></g>
+          <g class="opening-clue c3" transform="translate(812 122)"><path d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z" fill="#ffb703"/></g>
+        </g>
+        <g class="opening-detective">
+          <g class="opening-detective-body">
+            <ellipse cx="0" cy="48" rx="34" ry="7" fill="#d9d1f2" opacity=".75"/>
+            <g class="detective-leg leg-back"><path d="M-7 22 L-16 44 L-4 45 L4 24 Z" fill="#3b316b"/></g>
+            <g class="detective-leg leg-front"><path d="M5 22 L15 44 L27 42 L15 20 Z" fill="#221c3a"/></g>
+            <path class="detective-scarf" d="M-12 -14 Q-32 -12 -42 -2 Q-31 4 -15 -4 Z" fill="#ff6b6b"/>
+            <path d="M-24 22 Q-20 -16 -3 -20 L16 -18 Q28 -10 26 24 L-22 25 Z" fill="#f5b841"/>
+            <path d="M-4 -18 L6 -2 L15 -17 L13 4 L5 9 L-4 4 Z" fill="#fff3c4"/>
+            <path d="M-8 -16 L-1 4 M17 -15 L11 4" fill="none" stroke="#d49322" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="-21" y="7" width="46" height="5" rx="2.5" fill="#d49322"/>
+            <rect x="0" y="6" width="8" height="7" rx="1.6" fill="#fff6d6" stroke="#b97812" stroke-width="1.5"/>
+            <circle cx="-4" cy="17" r="1.7" fill="#b97812"/>
+            <circle cx="11" cy="17" r="1.7" fill="#b97812"/>
+            <path d="M-12 -16 Q4 -8 18 -16 L21 -9 Q5 -1 -14 -9 Z" fill="#ff6b6b"/>
+            <g class="detective-head">
+              <circle cx="4" cy="-34" r="19" fill="#ffd4b2"/>
+              <path d="M-15 -34 Q-15 -53 5 -53 Q23 -53 23 -35 Q14 -41 8 -45 Q-3 -37 -15 -34 Z" fill="#3c2f4f"/>
+              <path d="M-17 -44 Q-12 -64 7 -63 Q24 -62 26 -43 Z" fill="#5b46e8"/>
+              <path d="M-17 -44 Q4 -49 26 -43" fill="none" stroke="#ffb703" stroke-width="3.5"/>
+              <path d="M-22 -42 Q4 -50 31 -41" fill="none" stroke="#36288f" stroke-width="5" stroke-linecap="round"/>
+              <g class="face-profile">
+                <ellipse cx="13" cy="-32.6" rx="3.3" ry="2" fill="#ffffff"/>
+                <circle cx="14.2" cy="-32.6" r="1.7" fill="#221c3a"/>
+                <path d="M9 -34.6 L17 -34.2" stroke="#221c3a" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M7 -39.5 L17.5 -36.2" fill="none" stroke="#221c3a" stroke-width="2.3" stroke-linecap="round"/>
+                <path d="M18 -28 L22 -26 L18 -24 M8 -21 L16.5 -22" fill="none" stroke="#6f4c58" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g class="face-front">
+                <ellipse cx="-3" cy="-32.4" rx="4.2" ry="2.5" fill="#ffffff"/>
+                <ellipse cx="11" cy="-32.4" rx="4.2" ry="2.5" fill="#ffffff"/>
+                <g class="detective-eyes-suspicious">
+                  <circle cx="-2.4" cy="-32.2" r="2.1" fill="#221c3a"/>
+                  <circle cx="11.6" cy="-32.2" r="2.1" fill="#221c3a"/>
+                  <circle cx="-1.8" cy="-32.8" r=".65" fill="#ffffff"/>
+                  <circle cx="12.2" cy="-32.8" r=".65" fill="#ffffff"/>
+                </g>
+                <path d="M-8 -34.6 L2 -34.1 M6 -34.1 L16 -34.6" stroke="#221c3a" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M-7 -30.2 Q-3 -29.4 1 -30.2 M7 -30.2 Q11 -29.4 15 -30.2" fill="none" stroke="#c99573" stroke-width="1.1" stroke-linecap="round"/>
+                <path d="M-8.5 -39.2 L1.5 -36.3 M6.5 -37.2 Q12 -42.5 17.5 -38.8" fill="none" stroke="#221c3a" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M-2.5 -21.5 Q3.5 -23 10.5 -21" fill="none" stroke="#6f4c58" stroke-width="2.1" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(4 -79)">
+                <g class="detective-aha">
+                  <circle r="11" fill="#fff6d6" stroke="#ffb703" stroke-width="2"/>
+                  <path d="M-2.6 -3.5 a3.1 3.1 0 1 1 4.4 2.8 c-1.3 .7 -1.8 1.3 -1.8 2.6 m0 3 h.1" fill="none" stroke="#ff6b6b" stroke-width="2.3" stroke-linecap="round"/>
+                </g>
+              </g>
+            </g>
+            <g class="opening-glass-arm">
+              <path d="M14 -6 Q30 -4 41 -14" fill="none" stroke="#f5b841" stroke-width="11" stroke-linecap="round"/>
+              <circle cx="43" cy="-16" r="5" fill="#ffd4b2"/>
+              <circle cx="67" cy="-39" r="38" fill="url(#lens-glow)"/>
+              <path d="M44 -17 L54 -27" stroke="#0ea5a4" stroke-width="6.5" stroke-linecap="round"/>
+              <path d="M47 -20 L51 -24" stroke="#ffb703" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="67" cy="-39" r="18" fill="#ffffff" fill-opacity=".82" stroke="#0ea5a4" stroke-width="5"/>
+              <path d="M58 -45 Q63 -51 71 -50" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <div class="opening-title">
+        <span class="opening-mark" aria-hidden="true"><svg class="brand-logo" viewBox="0 0 40 40" focusable="false"><path d="M26.8 26.8 35.5 35.5" stroke="#ff6b6b" stroke-width="5.2" stroke-linecap="round"/><path d="M26.8 26.8 29.4 29.4" stroke="#ffb703" stroke-width="5.2" stroke-linecap="round"/><circle cx="17.5" cy="17.5" r="12.2" fill="#efeafd" stroke="#5b46e8" stroke-width="3.6"/><path d="M9.4 15.3A8.4 8.4 0 0 1 12.7 10.6" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/><path d="M13.9 14.6C13.9 11.8 15.6 10.6 17.7 10.6 19.9 10.6 21.4 11.9 21.4 13.8 21.4 15.6 20.1 16.4 18.8 17.1 17.9 17.6 17.5 18.1 17.5 19.3" fill="none" stroke="#221c3a" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.5" cy="23.7" r="1.75" fill="#ff6b6b"/><path d="M33 2.5 34.2 5.8 37.5 7 34.2 8.2 33 11.5 31.8 8.2 28.5 7 31.8 5.8Z" fill="#ffb703"/></svg></span>
+        <div class="opening-wordmark">Daily <em>Suspects.</em></div>
+        <div class="opening-rule"></div>
+        <small>A LITTLE MYSTERY, EVERY DAY</small>
+      </div>
+    </div>
+    <button class="opening-skip" id="opening-skip">Skip intro <span>→</span></button>
+  </div>
+  <header class="topbar">
+    <a class="brand" id="home-link" href="#" aria-label="Daily Suspects home"><span class="brand-mark" aria-hidden="true"><svg class="brand-logo" viewBox="0 0 40 40" focusable="false"><path d="M26.8 26.8 35.5 35.5" stroke="#ff6b6b" stroke-width="5.2" stroke-linecap="round"/><path d="M26.8 26.8 29.4 29.4" stroke="#ffb703" stroke-width="5.2" stroke-linecap="round"/><circle cx="17.5" cy="17.5" r="12.2" fill="#efeafd" stroke="#5b46e8" stroke-width="3.6"/><path d="M9.4 15.3A8.4 8.4 0 0 1 12.7 10.6" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/><path d="M13.9 14.6C13.9 11.8 15.6 10.6 17.7 10.6 19.9 10.6 21.4 11.9 21.4 13.8 21.4 15.6 20.1 16.4 18.8 17.1 17.9 17.6 17.5 18.1 17.5 19.3" fill="none" stroke="#221c3a" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.5" cy="23.7" r="1.75" fill="#ff6b6b"/><path d="M33 2.5 34.2 5.8 37.5 7 34.2 8.2 33 11.5 31.8 8.2 28.5 7 31.8 5.8Z" fill="#ffb703"/></svg></span><span>daily<span class="brand-light">suspects</span><small>A LITTLE MYSTERY, EVERY DAY</small></span></a>
+    <nav aria-label="Main navigation">
+      <button class="nav-link" id="how-button">How to play</button>
+      <button class="nav-link" id="stats-button">Your stats</button>
+      <span class="nav-divider"></span>
+      <span class="streak-pill"><span>✦</span> <strong id="header-streak">0</strong> <span class="streak-label">day streak</span></span>
+    </nav>
+  </header>
+
+  <main>
+    <div id="home-screen">
+    <section class="intro">
+      <div class="intro-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> A FRESH CASE EVERY DAY <span class="eyebrow-line"></span> <span id="date-label"></span></div>
+        <h1>Daily <em>Suspects.</em></h1>
+        <p>A little mystery for your daily routine.<br class="desktop-break"> A new movie, six familiar faces. Can you figure out who's who?</p>
+        <div class="home-actions">
+          <button class="home-play" id="daily-mode">Play today's case <span>→</span></button>
+          <button class="home-practice" id="practice-mode">Practice mode</button>
+        </div>
+        <p class="home-feedback" id="home-feedback" role="status"></p>
+      </div>
+    </section>
+    <section class="home-overview" aria-label="Your next case">
+      <div class="home-feature"><span class="home-kicker">✳ TODAY'S LINE-UP</span><h2 id="home-movie-title"></h2><div class="home-cast" id="home-cast"></div><span id="home-case-state"></span></div>
+      <div class="home-detail"><span class="home-kicker">01 / HOW TO PLAY</span><h2>Six suspects. One truth.</h2><p>Read their statements, follow the clues, and find out who's who.</p><button class="text-button" id="home-rules">Learn the rules <span>↗</span></button></div>
+      <div class="home-detail"><span class="home-kicker">02 / YOUR COLLECTION</span><h2>Meet the cast.</h2><p>Close cases to collect their character cards.</p><button class="text-button" id="home-collection">View collection <span>↗</span> <b id="home-collection-count">0 cards</b></button></div>
+    </section>
+    </div>
+
+    <div id="game-screen" hidden>
+    <div class="game-navigation"><button class="back-home" id="back-home">← Back to home</button><button class="text-button" id="new-practice" hidden>New practice case <span>↻</span></button></div>
+    <section class="game-section" aria-labelledby="case-title">
+      <div class="section-heading">
+        <div><div class="section-kicker"><span>THE INVESTIGATION</span><i></i><span id="case-number">CASE FILE</span></div><h2 id="case-title" tabindex="-1">Today's suspects<span>.</span></h2><p>Mark statement theories, then assign roles. Theories are just notes.</p></div>
+        <div class="case-meta"><span class="live-dot"></span><span id="case-status">CASE IN PROGRESS</span><b>·</b><span id="timer">00:00</span></div>
+      </div>
+
+      <div class="case-setup"><span>THE SCENE</span><p id="movie-setup"></p><small>Just for atmosphere, not a clue to anyone's role · roles are invented for this game</small></div>
+      <div class="role-counts" aria-label="Role counts for this case">
+        <span><i class="role-dot innocent"></i> Innocent <b>× 3</b></span>
+        <span><i class="role-dot criminal"></i> Criminal <b>× 2</b></span>
+        <span><i class="role-dot accomplice"></i> Accomplice <b>× 1</b></span>
+      </div>
+      <div class="game-layout">
+        <div class="suspect-area">
+          <div class="suspect-grid" id="suspect-grid"></div>
+          <div class="submit-row"><div class="progress-copy"><strong id="assigned-count">0 of 6 suspects assigned</strong><span>Tap a selected role again to clear it.</span></div><button class="submit-button" id="submit-button" disabled>Submit investigation <span>↗</span></button></div>
+          <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+          <section class="result-card" id="result-card" aria-label="Your case file" hidden><div class="result-top"><span>✳ DAILY SUSPECTS <i>/</i> CASE FILE</span><span>CASE CLOSED ✓</span></div><div class="result-body"><div><small id="result-date"></small><h3 id="result-movie"></h3><span class="result-stamp">SOLVED</span></div><div class="result-metrics"><div><strong id="result-time"></strong><span>TIME</span></div><div><strong id="result-attempts"></strong><span>INCORRECT</span></div></div></div><button class="result-share" id="open-result">View and share result ↗</button></section>
+          <section class="movie-quest" aria-label="Side quest: guess the movie" hidden></section>
+          <section class="explanation" id="explanation" aria-labelledby="explanation-title" hidden><div class="explanation-heading"><span>✳ THE REVEAL</span><h3 id="explanation-title">How the case fits together.</h3><p>Each alternative is tested against the role counts and statements in card order. The first number counts possibilities before any statements; the rest show what remains after each statement. Zero rules that role out.</p></div><div id="explanation-list"></div></section>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+  <footer><span><b class="footer-brand"><span class="footer-mark" aria-hidden="true"><svg class="brand-logo" viewBox="0 0 40 40" focusable="false"><path d="M26.8 26.8 35.5 35.5" stroke="#ff6b6b" stroke-width="5.2" stroke-linecap="round"/><path d="M26.8 26.8 29.4 29.4" stroke="#ffb703" stroke-width="5.2" stroke-linecap="round"/><circle cx="17.5" cy="17.5" r="12.2" fill="#efeafd" stroke="#5b46e8" stroke-width="3.6"/><path d="M9.4 15.3A8.4 8.4 0 0 1 12.7 10.6" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/><path d="M13.9 14.6C13.9 11.8 15.6 10.6 17.7 10.6 19.9 10.6 21.4 11.9 21.4 13.8 21.4 15.6 20.1 16.4 18.8 17.1 17.9 17.6 17.5 18.1 17.5 19.3" fill="none" stroke="#221c3a" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.5" cy="23.7" r="1.75" fill="#ff6b6b"/><path d="M33 2.5 34.2 5.8 37.5 7 34.2 8.2 33 11.5 31.8 8.2 28.5 7 31.8 5.8Z" fill="#ffb703"/></svg></span> daily suspects</b> <span class="footer-divider">/</span> A LITTLE MYSTERY FOR EVERY DAY.</span><span>MADE FOR CURIOUS MINDS <span class="footer-heart">♥</span></span></footer>
+
+  <dialog id="rules-dialog" class="modal"><div class="modal-head"><span>THE RULEBOOK <span>✳</span></span><button class="close-button" data-close="rules-dialog" aria-label="Close rules">×</button></div><h2>Let's solve a mystery.</h2><p>Each suspect makes one statement about someone else. Your job is to work out everyone's role. Roles and statements are made up for the game, so you don't need to have seen the movie.</p><div class="modal-rule"><span class="role-dot innocent"></span><div><strong>Innocents always tell the truth.</strong><p>What they say is always correct.</p></div></div><div class="modal-rule"><span class="role-dot criminal"></span><div><strong>Criminals always lie.</strong><p>What they say is always false.</p></div></div><div class="modal-rule"><span class="role-dot accomplice"></span><div><strong>Accomplices are a little trickier.</strong><p>They lie when their statement is about a criminal, and tell the truth when it's about anyone else.</p></div></div><p>Use the role counts and all six statements together. Every case has exactly one solution. Pick a role on each card, then submit your investigation.</p><p><strong>Side quest:</strong> all six suspects come from the same movie. Once you close the case, see if you can name it. It never affects your time, attempts, or streak.</p><button class="modal-primary" data-close="rules-dialog">Got it, let's play <span>↗</span></button></dialog>
+  <dialog id="stats-dialog" class="modal"><div class="modal-head"><span>YOUR INVESTIGATIONS <span>✳</span></span><button class="close-button" data-close="stats-dialog" aria-label="Close statistics">×</button></div><h2>A record of your deductions.</h2><p>Your daily case history is saved on this device. Practice cases don't affect your streak.</p><div class="stats-grid"><div><strong id="stat-played">0</strong><span>CASES SOLVED</span></div><div><strong id="stat-current">0</strong><span>CURRENT STREAK</span></div><div><strong id="stat-longest">0</strong><span>BEST STREAK</span></div></div><h3 class="history-title">Case history</h3><div id="history-list" class="history-list"></div></dialog>
+  <dialog id="collection-dialog" class="modal collection-dialog"><div class="modal-head"><span>THE CAST COLLECTION <span>✿</span></span><button class="close-button" data-close="collection-dialog" aria-label="Close collection">×</button></div><h2>A little cast of characters.</h2><p>Each solved daily or practice case adds its six cards. Your collection is saved on this device.</p><div id="collection-list"></div></dialog>
+  <dialog id="completion-dialog" class="modal completion-dialog" aria-labelledby="completion-title"><div class="modal-head"><span>✳ CASE CLOSED</span><button class="close-button" data-close="completion-dialog" aria-label="Close result">×</button></div><div class="completion-celebration" aria-hidden="true"><div class="completion-confetti"><span class="confetti-bit"></span><span class="confetti-bit"></span><span class="confetti-bit"></span><span class="confetti-bit"></span><span class="confetti-bit"></span><span class="confetti-bit"></span><span class="confetti-bit"></span><span class="confetti-bit"></span></div><div class="completion-mark">✦</div></div><h2 id="completion-title" tabindex="-1">Case closed. Nicely done!</h2><p id="completion-movie"></p><div class="completion-metrics"><div><strong id="completion-time"></strong><span>TIME</span></div><div><strong id="completion-attempts"></strong><span>INCORRECT ATTEMPTS</span></div></div><section class="movie-quest" aria-label="Side quest: guess the movie"></section><label for="share-preview">YOUR SPOILER-FREE RESULT</label><textarea id="share-preview" readonly rows="5"></textarea><p class="share-status" id="share-status" role="status" aria-live="polite"></p><div class="completion-actions"><button class="modal-primary" id="share-button">Copy result <span>↗</span></button><button class="completion-secondary" id="view-deductions">View deductions</button><button class="completion-secondary" id="result-home">Back to home</button></div></dialog>
+</body>
+</html>
