@@ -100,4 +100,28 @@ footer{max-width:1304px;margin:auto;padding:0 3px 28px;display:flex;justify-cont
 @media(max-width:420px){.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.quest-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){.home-cast{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Phones: every card becomes a compact row so all six statements can be compared without scrolling. */
+@media(max-width:600px){
+html{scroll-padding-top:52px}
+.game-section{padding:20px 10px}
+.role-counts{position:sticky;top:0;z-index:5;flex-wrap:nowrap;gap:5px;margin:0 -10px 4px;padding:6px 10px;background:#ffffff}
+.role-counts span{flex:1;justify-content:center;gap:5px;padding:6px 4px;font-size:10px;white-space:nowrap}
+.game-section:has(#result-card:not([hidden])) .role-counts{position:static}
+.suspect-grid{gap:6px}
+.suspect-card{display:grid;grid-template-columns:40px 28px minmax(0,1fr);column-gap:8px;padding:5px 8px;border-radius:10px}
+.suspect-card .card-top,.suspect-card .identity-label,.suspect-card .quote-mark,.suspect-card .theory-area>div,.suspect-card .card-bottom>span{display:none}
+.suspect-card .suspect-identity{display:contents}
+.suspect-card .avatar{grid-area:1/1/3/2;align-self:center;width:40px;height:40px}
+.suspect-card .suspect-identity>div:last-child{grid-area:1/2/2/-1;align-self:end}
+.suspect-card h3{margin:0;font-size:16px}
+.suspect-card .statement{grid-area:2/2/3/-1;min-height:0;padding:0;background:none}
+.suspect-card .statement p{margin:1px 0 0;font-size:14px;line-height:1.25}
+.suspect-card .theory-area{grid-area:3/1/4/3;margin:5px 0 0;padding:0;border:0;background:none}
+.suspect-card .theory-button{width:100%;min-width:0;min-height:38px;padding:4px 2px;border-style:dashed;border-color:#c9bdf0;font-size:11px}
+.suspect-card .theory-button::before{content:"\270E\00A0"}
+.suspect-card .theory-button:not([data-note-value=unknown]){border-style:solid}
+.suspect-card .card-bottom{grid-area:3/3/4/-1;margin:5px 0 0}
+.suspect-card .role-choice{flex:1 1 auto;min-height:38px;padding:4px 1px;font-size:10px}
+}
+@media(max-width:374px){.game-section{padding-inline:6px}.role-counts{margin-inline:-6px;padding-inline:6px}.suspect-card{column-gap:5px;padding-inline:5px}.suspect-card .role-buttons{gap:3px}.suspect-card .role-choice{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.movie-quest,.quest-option,.avatar.is-reacting,.avatar *,.role-choice.is-reacting,.suspect-card,.theory-button.is-popping,.submit-button.is-shaking,.feedback.is-shaking,.completion-dialog[open] .completion-mark,.completion-dialog[open] .confetti-bit,.opening,.opening *,.opening-backdrop,.opening-detective,.opening-title,body.is-revealing #home-screen *{animation:none!important}.completion-confetti{display:none}}
