@@ -14,11 +14,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="puzzle.js"></script>
-  <script defer src="movies.js"></script>
-  <script defer src="avatars.js"></script>
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script defer src="puzzle.js?v=6"></script>
+  <script defer src="movies.js?v=6"></script>
+  <script defer src="avatars.js?v=6"></script>
+  <script defer src="store.js?v=6"></script>
+  <script defer src="app.js?v=6"></script>
 </head>
 <body>
   <div class="opening" id="opening" role="region" aria-label="Opening animation" hidden>
@@ -120,13 +121,13 @@
         <small>A LITTLE MYSTERY, EVERY DAY</small>
       </div>
     </div>
-    <button class="opening-skip" id="opening-skip">Skip intro <span>→</span></button>
+    <button class="opening-skip" id="opening-skip">Skip</button>
   </div>
   <header class="topbar">
     <a class="brand" id="home-link" href="#" aria-label="Daily Suspects home"><span class="brand-mark" aria-hidden="true"><svg class="brand-logo" viewBox="0 0 40 40" focusable="false"><path d="M26.8 26.8 35.5 35.5" stroke="#ff6b6b" stroke-width="5.2" stroke-linecap="round"/><path d="M26.8 26.8 29.4 29.4" stroke="#ffb703" stroke-width="5.2" stroke-linecap="round"/><circle cx="17.5" cy="17.5" r="12.2" fill="#efeafd" stroke="#5b46e8" stroke-width="3.6"/><path d="M9.4 15.3A8.4 8.4 0 0 1 12.7 10.6" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/><path d="M13.9 14.6C13.9 11.8 15.6 10.6 17.7 10.6 19.9 10.6 21.4 11.9 21.4 13.8 21.4 15.6 20.1 16.4 18.8 17.1 17.9 17.6 17.5 18.1 17.5 19.3" fill="none" stroke="#221c3a" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.5" cy="23.7" r="1.75" fill="#ff6b6b"/><path d="M33 2.5 34.2 5.8 37.5 7 34.2 8.2 33 11.5 31.8 8.2 28.5 7 31.8 5.8Z" fill="#ffb703"/></svg></span><span>daily<span class="brand-light">suspects</span><small>A LITTLE MYSTERY, EVERY DAY</small></span></a>
     <nav aria-label="Main navigation">
       <button class="nav-link" id="how-button">How to play</button>
-      <button class="nav-link" id="stats-button">Your stats</button>
+      <button class="nav-link" id="stats-button">Stats</button>
       <span class="nav-divider"></span>
       <span class="streak-pill"><span>✦</span> <strong id="header-streak">0</strong> <span class="streak-label">day streak</span></span>
     </nav>
@@ -136,55 +137,65 @@
     <div id="home-screen">
     <section class="intro">
       <div class="intro-copy">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> A FRESH CASE EVERY DAY <span class="eyebrow-line"></span> <span id="date-label"></span></div>
+        <div class="eyebrow"><span id="date-label"></span></div>
         <h1>Daily <em>Suspects.</em></h1>
-        <p>A little mystery for your daily routine.<br class="desktop-break"> A new movie, six familiar faces. Can you figure out who's who?</p>
+        <p>Six movie characters. Who's lying?</p>
         <div class="home-actions">
-          <button class="home-play" id="daily-mode">Play today's case <span>→</span></button>
-          <button class="home-practice" id="practice-mode">Practice mode</button>
+          <button class="home-play" id="daily-mode">Play →</button>
+          <button class="home-practice" id="practice-mode">Practice</button>
         </div>
+        <button class="text-button resume-button" id="resume-yesterday" hidden>Finish yesterday's case →</button>
         <p class="home-feedback" id="home-feedback" role="status"></p>
       </div>
     </section>
     <section class="home-overview" aria-label="Your next case">
-      <div class="home-feature"><span class="home-kicker">✳ TODAY'S LINE-UP</span><h2 id="home-movie-title"></h2><div class="home-cast" id="home-cast"></div><span id="home-case-state"></span></div>
-      <div class="home-detail"><span class="home-kicker">01 / HOW TO PLAY</span><h2>Six suspects. One truth.</h2><p>Read their statements, follow the clues, and find out who's who.</p><button class="text-button" id="home-rules">Learn the rules <span>↗</span></button></div>
-      <div class="home-detail"><span class="home-kicker">02 / YOUR COLLECTION</span><h2>Meet the cast.</h2><p>Close cases to collect their character cards.</p><button class="text-button" id="home-collection">View collection <span>↗</span> <b id="home-collection-count">0 cards</b></button></div>
+      <div class="home-feature"><div class="home-feature-top"><h2 id="home-movie-title"></h2><span class="level-tag" id="home-level"></span></div><div class="home-cast" id="home-cast"></div></div>
+      <div class="home-detail"><h2>Three roles</h2><p>Innocents tell the truth, criminals lie, and the accomplice lies only about criminals.</p><button class="text-button" id="home-rules">How to play →</button></div>
+      <div class="home-detail"><h2>Your collection</h2><p id="home-collection-count"></p><button class="text-button" id="home-collection">View →</button></div>
     </section>
     </div>
 
     <div id="game-screen" hidden>
-    <div class="game-navigation"><button class="back-home" id="back-home">← Back to home</button><button class="text-button" id="new-practice" hidden>New practice case <span>↻</span></button></div>
+    <div class="game-navigation"><button class="back-home" id="back-home">← Home</button><button class="text-button" id="new-practice" hidden>New case ↻</button></div>
     <section class="game-section" aria-labelledby="case-title">
       <div class="section-heading">
-        <div><div class="section-kicker"><span>THE INVESTIGATION</span><i></i><span id="case-number">CASE FILE</span></div><h2 id="case-title" tabindex="-1">Today's suspects<span>.</span></h2><p>Tap ✎ to note if a statement seems true or false, then give everyone a role.</p></div>
-        <div class="case-meta"><span class="live-dot"></span><span id="case-status">CASE IN PROGRESS</span><b>·</b><span id="timer">00:00</span></div>
+        <div><div class="section-kicker"><span id="case-number"></span><span class="level-tag" id="case-level"></span></div><h2 id="case-title" tabindex="-1">Today's suspects<span>.</span></h2></div>
+        <div class="case-meta"><span id="case-status"></span><span id="timer">00:00</span></div>
       </div>
 
-      <div class="case-setup"><span>THE SCENE</span><p id="movie-setup"></p><small>Just for atmosphere, not a clue to anyone's role · roles are invented for this game</small></div>
-      <div class="role-counts" aria-label="Role counts for this case">
-        <span><i class="role-dot innocent"></i> Innocent <b>× 3</b></span>
-        <span><i class="role-dot criminal"></i> Criminal <b>× 2</b></span>
-        <span><i class="role-dot accomplice"></i> Accomplice <b>× 1</b></span>
+      <div class="case-notice" id="case-notice" hidden><p id="case-notice-text"></p><button class="text-button" id="open-today">Today's case →</button></div>
+      <div class="case-setup"><p id="movie-setup"></p></div>
+      <p class="silent-note" id="silent-note" hidden>One suspect won't talk. Use the other five statements.</p>
+      <p class="role-rules">Innocents tell the truth. Criminals lie. The accomplice lies only about criminals.</p>
+      <div class="board-bar">
+        <div class="role-counts" aria-label="Roles assigned so far">
+          <span id="count-innocent"><i class="role-dot innocent"></i> Innocent <b>0/3</b></span>
+          <span id="count-criminal"><i class="role-dot criminal"></i> Criminal <b>0/2</b></span>
+          <span id="count-accomplice"><i class="role-dot accomplice"></i> Accomplice <b>0/1</b></span>
+        </div>
       </div>
+      <span id="role-hint" hidden>Press and hold a role, or press X, to cross it off.</span>
       <div class="game-layout">
         <div class="suspect-area">
           <div class="suspect-grid" id="suspect-grid"></div>
-          <div class="submit-row"><div class="progress-copy"><strong id="assigned-count">0 of 6 suspects assigned</strong><span>Tap a selected role again to clear it.</span></div><button class="submit-button" id="submit-button" disabled>Submit investigation <span>↗</span></button></div>
-          <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
-          <section class="result-card" id="result-card" aria-label="Your case file" hidden><div class="result-top"><span>✳ DAILY SUSPECTS <i>/</i> CASE FILE</span><span>CASE CLOSED ✓</span></div><div class="result-body"><div><small id="result-date"></small><h3 id="result-movie"></h3><span class="result-stamp">SOLVED</span></div><div class="result-metrics"><div><strong id="result-time"></strong><span>TIME</span></div><div><strong id="result-attempts"></strong><span>INCORRECT</span></div></div></div><button class="result-share" id="open-result">View and share result ↗</button></section>
-          <section class="movie-quest" aria-label="Side quest: guess the movie" hidden></section>
-          <section class="explanation" id="explanation" aria-labelledby="explanation-title" hidden><div class="explanation-heading"><span>✳ THE REVEAL</span><h3 id="explanation-title">How the case fits together.</h3><p>Each alternative is tested against the role counts and statements in card order. The first number counts possibilities before any statements; the rest show what remains after each statement. Zero rules that role out.</p></div><div id="explanation-list"></div></section>
+          <div class="submit-row"><div class="progress-copy"><strong id="assigned-count">0/6 assigned</strong></div><button class="submit-button" id="submit-button" disabled>Submit</button></div>
+          <div class="feedback" id="feedback" role="status" aria-live="polite" tabindex="-1"></div>
+          <button type="button" class="text-button why-button" id="why-button" hidden>Why?</button>
+          <section class="result-card" id="result-card" aria-label="Your case file" hidden><div class="result-top"><span id="result-verdict"></span><span id="result-date"></span></div><div class="result-body"><h3 id="result-movie"></h3><div class="result-metrics"><div><strong id="result-time"></strong><span>TIME</span></div><div><strong id="result-attempts"></strong><span>MISSES</span></div></div></div><button class="result-share" id="open-result">Share ↗</button></section>
+          <section class="movie-quest" aria-label="Guess the movie" hidden></section>
+          <section class="explanation" id="explanation" aria-labelledby="explanation-title" hidden><div class="explanation-heading"><h3 id="explanation-title">Who was lying?</h3><p class="case-story" id="explanation-story"></p></div><ul id="explanation-list"></ul><details class="walkthrough" id="walkthrough"><summary>How to work it out</summary><ol id="walkthrough-list"></ol></details></section>
         </div>
       </div>
     </section>
     </div>
   </main>
-  <footer><span><b class="footer-brand"><span class="footer-mark" aria-hidden="true"><svg class="brand-logo" viewBox="0 0 40 40" focusable="false"><path d="M26.8 26.8 35.5 35.5" stroke="#ff6b6b" stroke-width="5.2" stroke-linecap="round"/><path d="M26.8 26.8 29.4 29.4" stroke="#ffb703" stroke-width="5.2" stroke-linecap="round"/><circle cx="17.5" cy="17.5" r="12.2" fill="#efeafd" stroke="#5b46e8" stroke-width="3.6"/><path d="M9.4 15.3A8.4 8.4 0 0 1 12.7 10.6" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/><path d="M13.9 14.6C13.9 11.8 15.6 10.6 17.7 10.6 19.9 10.6 21.4 11.9 21.4 13.8 21.4 15.6 20.1 16.4 18.8 17.1 17.9 17.6 17.5 18.1 17.5 19.3" fill="none" stroke="#221c3a" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.5" cy="23.7" r="1.75" fill="#ff6b6b"/><path d="M33 2.5 34.2 5.8 37.5 7 34.2 8.2 33 11.5 31.8 8.2 28.5 7 31.8 5.8Z" fill="#ffb703"/></svg></span> daily suspects</b> <span class="footer-divider">/</span> A LITTLE MYSTERY FOR EVERY DAY.</span><span>MADE FOR CURIOUS MINDS <span class="footer-heart">♥</span></span></footer>
+  <footer><span><b class="footer-brand"><span class="footer-mark" aria-hidden="true"><svg class="brand-logo" viewBox="0 0 40 40" focusable="false"><path d="M26.8 26.8 35.5 35.5" stroke="#ff6b6b" stroke-width="5.2" stroke-linecap="round"/><path d="M26.8 26.8 29.4 29.4" stroke="#ffb703" stroke-width="5.2" stroke-linecap="round"/><circle cx="17.5" cy="17.5" r="12.2" fill="#efeafd" stroke="#5b46e8" stroke-width="3.6"/><path d="M9.4 15.3A8.4 8.4 0 0 1 12.7 10.6" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/><path d="M13.9 14.6C13.9 11.8 15.6 10.6 17.7 10.6 19.9 10.6 21.4 11.9 21.4 13.8 21.4 15.6 20.1 16.4 18.8 17.1 17.9 17.6 17.5 18.1 17.5 19.3" fill="none" stroke="#221c3a" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.5" cy="23.7" r="1.75" fill="#ff6b6b"/><path d="M33 2.5 34.2 5.8 37.5 7 34.2 8.2 33 11.5 31.8 8.2 28.5 7 31.8 5.8Z" fill="#ffb703"/></svg></span> daily suspects</b></span></footer>
 
-  <dialog id="rules-dialog" class="modal"><div class="modal-head"><span>THE RULEBOOK <span>✳</span></span><button class="close-button" data-close="rules-dialog" aria-label="Close rules">×</button></div><h2>Let's solve a mystery.</h2><p>Each suspect makes one statement about someone else. Your job is to work out everyone's role. Roles and statements are made up for the game, so you don't need to have seen the movie.</p><div class="modal-rule"><span class="role-dot innocent"></span><div><strong>Innocents always tell the truth.</strong><p>What they say is always correct.</p></div></div><div class="modal-rule"><span class="role-dot criminal"></span><div><strong>Criminals always lie.</strong><p>What they say is always false.</p></div></div><div class="modal-rule"><span class="role-dot accomplice"></span><div><strong>Accomplices are a little trickier.</strong><p>They lie when their statement is about a criminal, and tell the truth when it's about anyone else.</p></div></div><p>Use the role counts and all six statements together. Every case has exactly one solution. Pick a role on each card, then submit your investigation.</p><p><strong>Side quest:</strong> all six suspects come from the same movie. Once you close the case, see if you can name it. It never affects your time, attempts, or streak.</p><button class="modal-primary" data-close="rules-dialog">Got it, let's play <span>↗</span></button></dialog>
-  <dialog id="stats-dialog" class="modal"><div class="modal-head"><span>YOUR INVESTIGATIONS <span>✳</span></span><button class="close-button" data-close="stats-dialog" aria-label="Close statistics">×</button></div><h2>A record of your deductions.</h2><p>Your daily case history is saved on this device. Practice cases don't affect your streak.</p><div class="stats-grid"><div><strong id="stat-played">0</strong><span>CASES SOLVED</span></div><div><strong id="stat-current">0</strong><span>CURRENT STREAK</span></div><div><strong id="stat-longest">0</strong><span>BEST STREAK</span></div></div><h3 class="history-title">Case history</h3><div id="history-list" class="history-list"></div></dialog>
-  <dialog id="collection-dialog" class="modal collection-dialog"><div class="modal-head"><span>THE CAST COLLECTION <span>✿</span></span><button class="close-button" data-close="collection-dialog" aria-label="Close collection">×</button></div><h2>A little cast of characters.</h2><p>Each solved daily or practice case adds its six cards. Your collection is saved on this device.</p><div id="collection-list"></div></dialog>
-  <dialog id="completion-dialog" class="modal completion-dialog" aria-labelledby="completion-title"><div class="modal-head"><span>✳ CASE CLOSED</span><button class="close-button" data-close="completion-dialog" aria-label="Close result">×</button></div><div class="completion-celebration" aria-hidden="true"><div class="completion-confetti"><span class="confetti-bit"></span><span class="confetti-bit"></span><span class="confetti-bit"></span><span class="confetti-bit"></span><span class="confetti-bit"></span><span class="confetti-bit"></span><span class="confetti-bit"></span><span class="confetti-bit"></span></div><div class="completion-mark">✦</div></div><h2 id="completion-title" tabindex="-1">Case closed. Nicely done!</h2><p id="completion-movie"></p><div class="completion-metrics"><div><strong id="completion-time"></strong><span>TIME</span></div><div><strong id="completion-attempts"></strong><span>INCORRECT ATTEMPTS</span></div></div><section class="movie-quest" aria-label="Side quest: guess the movie"></section><label for="share-preview">YOUR SPOILER-FREE RESULT</label><textarea id="share-preview" readonly rows="5"></textarea><p class="share-status" id="share-status" role="status" aria-live="polite"></p><div class="completion-actions"><button class="modal-primary" id="share-button">Copy result <span>↗</span></button><button class="completion-secondary" id="view-deductions">View deductions</button><button class="completion-secondary" id="result-home">Back to home</button></div></dialog>
+  <dialog id="rules-dialog" aria-labelledby="rules-title" class="modal"><div class="modal-head"><h2 id="rules-title">How to play</h2><button class="close-button" data-close="rules-dialog" aria-label="Close rules">×</button></div><div class="modal-body"><p>Each suspect makes one statement. Work out all six roles.</p><div class="modal-rule"><span class="role-dot innocent"></span><strong>3 innocents always tell the truth.</strong></div><div class="modal-rule"><span class="role-dot criminal"></span><strong>2 criminals always lie.</strong></div><div class="modal-rule"><span class="role-dot accomplice"></span><strong>1 accomplice lies about criminals, and tells the truth about everyone else.</strong></div><p><strong>Tap</strong> a role to choose it. <strong>Hold</strong> it, right-click or press X to cross it off. <button class="text-button" id="replay-tips">Show me →</button></p><p><strong>Gentle:</strong> no "what ifs". <strong>Tricky:</strong> one. <strong>Tough:</strong> two. <strong>Sunday:</strong> one suspect stays silent.</p><p>New case daily at 00:00 UTC. No movie knowledge needed.</p></div><div class="modal-footer"><button class="completion-secondary" id="open-warmup">Warm-up</button><button class="modal-primary" data-close="rules-dialog">Got it</button></div></dialog>
+  <dialog id="stats-dialog" aria-labelledby="stats-title" class="modal"><div class="modal-head"><h2 id="stats-title">Stats</h2><button class="close-button" data-close="stats-dialog" aria-label="Close statistics">×</button></div><div class="modal-body"><div class="stats-grid"><div><strong id="stat-played">0</strong><span>SOLVED</span></div><div><strong id="stat-airtight">0</strong><span>AIRTIGHT</span></div><div><strong id="stat-current">0</strong><span>STREAK</span></div><div><strong id="stat-longest">0</strong><span>BEST</span></div></div><h3 class="history-title">History</h3><div id="history-list" class="history-list"></div></div></dialog>
+  <dialog id="collection-dialog" aria-labelledby="collection-title" class="modal collection-dialog"><div class="modal-head"><h2 id="collection-title">Your collection</h2><button class="close-button" data-close="collection-dialog" aria-label="Close collection">×</button></div><div class="modal-body"><p id="collection-count"></p><div id="collection-list"></div></div></dialog>
+  <dialog id="completion-dialog" class="modal completion-dialog" aria-labelledby="completion-title"><div class="modal-head"><button class="close-button" data-close="completion-dialog" aria-label="Close result">×</button></div><div class="modal-body"><div class="completion-celebration" aria-hidden="true"><div class="completion-confetti"><span class="confetti-bit"></span><span class="confetti-bit"></span><span class="confetti-bit"></span><span class="confetti-bit"></span><span class="confetti-bit"></span><span class="confetti-bit"></span><span class="confetti-bit"></span><span class="confetti-bit"></span></div><div class="completion-mark">✦</div></div><h2 id="completion-title" tabindex="-1"></h2><p id="completion-note" class="completion-note"></p><div class="completion-metrics"><div><strong id="completion-time"></strong><span>TIME</span></div><div><strong id="completion-attempts"></strong><span>MISSES</span></div></div><p class="case-story" id="completion-story"></p><div class="completion-progress" id="completion-progress"></div><section class="movie-quest" aria-label="Guess the movie"></section><textarea id="share-preview" aria-label="Your result" readonly rows="5"></textarea></div><div class="modal-footer"><p class="share-status" id="share-status" role="status" aria-live="polite"></p><div class="completion-actions"><button class="modal-primary" id="share-button">Copy result</button><button class="completion-secondary" id="view-deductions">See answer</button><button class="completion-secondary" id="result-home">Home</button></div></div></dialog>
+  <dialog id="warmup-dialog" class="modal" aria-labelledby="warmup-title"><div class="modal-head"><h2 id="warmup-title"></h2></div><div class="modal-body"><div id="warmup-text" role="status"></div><div class="warmup-people" id="warmup-people"></div></div><div class="modal-footer"><button class="completion-secondary" id="warmup-skip"></button><button class="modal-primary" id="warmup-next"></button></div></dialog>
+  <dialog id="tips-dialog" class="tips" aria-labelledby="tip-title" aria-describedby="tip-text"><div class="tip-spotlight" id="tip-spotlight"></div><div class="tip-box" id="tip-box"><span class="tip-count" id="tip-count"></span><h2 id="tip-title"></h2><p id="tip-text"></p><div class="tip-actions"><button class="text-button" id="tip-skip">Skip</button><button class="modal-primary" id="tip-next"></button></div></div></dialog>
 </body>
 </html>

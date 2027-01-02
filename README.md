@@ -2,18 +2,38 @@
 
 A dependency-free, mobile-friendly daily deduction game. Open `index.html` in a browser, or serve this folder with any static web server.
 
-Choose the daily case or practice from the home screen. The opening animation can be skipped and is omitted when reduced motion is enabled. Solving a case opens a result dialog with a spoiler-free, copyable summary, a link to the deductions, and a way back home. The copied summary includes a Play link when the game is served over HTTP or HTTPS, but never includes a local file path. Returning home preserves an unfinished practice case until another case is started or the page is reloaded.
+## How it plays
 
-The movie title stays hidden as an optional side quest: once a case is solved, players pick from four options in the result dialog or below the case. Wrong picks are crossed out, and guesses never affect time, attempts, or streaks. The title appears on the home screen, results, history, and collection only once guessed (past days always show it). The copied summary reports the number of tries but never the title. Films sharing two or more listed characters are not offered as options for each other.
+Six movie characters each make a statement. Three are innocent (always tell the truth), two are criminals (always lie) and one is the accomplice (lies only when the statement is about a criminal). Every case has exactly one solution, and no movie knowledge is needed.
 
-Each UTC day has the same six-character movie case for everyone. The curated movie list rotates in a fixed order and repeats, with optional one-day movie picks. The expanded rotation starts on December 31, 2026 UTC, preserving previous cases. Practice cases select a different film from the current case. Character roles and statements are invented for the game, not drawn from the movies, and no movie knowledge is needed. Every generated case is checked against all assignments with the stated role counts and has exactly one solution. Accomplices lie when the subject of their statement is a criminal, and otherwise tell the truth.
+- **Daily case:** everyone gets the same case each UTC day, with a new one at 00:00 UTC. Films rotate in an order that keeps shared characters and superhero films apart.
+- **Difficulty tag:** each day is randomly Gentle (solvable step by step), Tricky (needs one "what if?") or Tough (needs two). The tag measures logic steps, not how hard a case feels. Every Sunday is a Silent Suspect case: one person says nothing, so six roles come from five statements.
+- **Warm-up:** first-time players are offered a guided three-person case. It can be skipped, and replayed from How to play.
+- **Tips:** a player's first case highlights each control in turn with a short explanation. How to play can replay them while a case is open.
+- **Tools:** mark statements true or false with Theory, and press and hold a role (or right-click it, or press X) to cross it off. Submit unlocks only when the line-up has the right role counts.
+- **Misses:** the first miss in a case explains one contradiction in the player's own line-up. Later misses offer this through "Why?". Repeating a line-up doesn't count again.
+- **Results:** a first-try solve is an "Airtight case". The copied result shows one row per try, with green squares for how many roles were right (not which ones), and a link to that exact case. It never includes the film title or a local file path.
+- **After solving:** the answer shows who did it, whether each statement was true, and a step-by-step way to work it out. Guessing the film is an optional side quest.
 
-Each movie has an original atmospheric setup, which is not a clue. Cases use first names when they're unambiguous and read naturally on their own. Solving a daily or practice case unlocks its six cards, with full names, in a locally saved collection. Tap the theory button to cycle between unsure, true, and false independently of role assignments. Tap a selected role again to leave it unassigned. Previously saved notebook notes appear on the corresponding cards. After solving, an optional explanation traces how many role assignments remain as statements rule out each alternative; the case-file share text omits roles and answers. Avatars are original illustrations rather than film or actor likenesses; character categories select human presentations or appropriate animal and non-human portraits.
+Time counts only while the case is on screen. Past cases can be opened from Stats or with `?case=YYYY-MM-DD`; future dates can't. An open case is never replaced at midnight. A case counts toward the streak if it was opened on its own UTC day and solved by the end of the next one. Practice doesn't affect statistics, but does unlock cards.
 
-Daily guesses, notebook notes, elapsed time, incorrect attempts, and solved-case history are saved in browser local storage. Time measures elapsed real time since starting the case, including time away. Streaks count consecutive UTC days; practice does not affect statistics. Clearing site data or changing browsers/devices clears or separates progress. Clipboard access for sharing may require a secure context such as localhost or HTTPS.
+Progress is saved in browser local storage, with a separate entry for each case, win and card, so one damaged entry or an old tab can't erase the rest. Clearing site data or changing browsers clears or separates progress. Clipboard access may need HTTPS or localhost.
+
+Avatars are original illustrations, not film or actor likenesses. Roles, statements and stories are invented for the game.
+
+## Files
+
+- `puzzle.js`: case generator, difficulty, miss explanations and walkthroughs
+- `movies.js`: film catalog and daily order
+- `store.js`: saved progress and streak rules
+- `avatars.js`, `app.js`, `index.html`, `styles.css`: the interface
+
+When you publish a change to any script or the stylesheet, raise the `?v=` number on all six links in `index.html`. Otherwise browsers can mix old cached files with new ones, which can stop the game from loading.
+
+Changing the generator, its seeds, the difficulty roll or a published film order changes past cases. The tests pin sample cases to catch this. Once the game has players, add a new version that starts on a future date instead.
 
 ## Adding a new movie
 
-1. In `movies.js`, append a movie with its `title`, `year`, original `setup`, and a `cast` mapping six distinct full names to avatar categories in display order. Use `man`, `woman`, `robot`, `tree`, `pig`, `potato`, `lion`, `lioness`, `warthog`, `dinosaur`, `raccoon`, or `meerkat`. No `avatars.js` edit is needed.
-2. Append a `rotations` entry with a future UTC `start` (`YYYY-MM-DD`) later than the previous entry and a `count` set to the new catalog size **as a number**. Never reorder the catalog or change earlier eras. Optionally add a future `"YYYY-MM-DD": "Movie Title (Year)"` entry to `scheduled` for a one-day pick that leaves the rotation unchanged.
-3. Run `node tests.cjs`, then commit and push to your connected static host. The tests lock the original 365-day lineup; update only the expected future dates if you intentionally change something in that window. Publish the project root without a build step.
+1. In `movies.js`, append a movie with its `title`, `year`, an original `setup`, a `deed` that follows the criminals' names ("hid the field journal"), a one-line `ending`, and a `cast` mapping six distinct full names to avatar categories in display order. The story must not name the film. Use `man`, `woman`, `robot`, `tree`, `pig`, `potato`, `lion`, `lioness`, `warthog`, `dinosaur`, `raccoon`, or `meerkat`. No `avatars.js` edit is needed.
+2. Append a `rotations` entry with a future UTC `start` and an `order` listing every catalog position once. Keep films that share characters at least three days apart. Never reorder the catalog or edit a published order. Optionally add a future `"YYYY-MM-DD": "Movie Title (Year)"` entry to `scheduled` for a one-day pick.
+3. Raise the `?v=` numbers in `index.html`, run `node tests.cjs`, then commit and push to your connected static host. Publish the project root without a build step.

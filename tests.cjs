@@ -2,12 +2,12 @@ const assert = require("node:assert/strict");
 require("./puzzle.js");
 require("./movies.js");
 require("./avatars.js");
+require("./store.js");
 
-const { randomFor, generate, solutions, explain } = globalThis.DailyPuzzle;
-const { movies, displayNames, movieKey, movieOptions, forDate, forPractice } = globalThis.DailyMovies;
+const { randomFor, generate, solutions, explain, clash, walkthrough, validCounts, typeForDate, TYPES } = globalThis.DailyPuzzle;
+const { create, newCase, countsTowardStreak, streaks } = globalThis.DailyStore;
+const { movies, rotations, displayNames, movieKey, movieOptions, forDate, forPractice } = globalThis.DailyMovies;
 assert.equal(new Set(movies.map(movie => `${movie.title} (${movie.year})`)).size, movies.length);
-assert.equal(forDate("2026-12-30").title, "The Incredibles", "existing daily cases must not change");
-assert.equal(forDate("2026-12-31").title, "Avengers: Age of Ultron");
 assert.throws(() => forDate("2027-02-29"), /Invalid movie schedule date/);
 assert.deepEqual(displayNames(["Ellie Sattler", "Obi-Wan Kenobi", "Hope van Dyne", "Neo"]),
   ["Ellie", "Obi-Wan", "Hope", "Neo"]);
@@ -67,50 +67,74 @@ movies.forEach(movie => {
   const portraits = movie.characters.map(name => DailyAvatars.render(name, null, movie));
   assert.equal(new Set(portraits).size, 6, "each character in a case has a distinct portrait");
   movie.characters.forEach(name => assert.deepEqual(DailyAvatars.profile(name, movie), DailyAvatars.profile(name, movie), "portraits are stable for the same name"));
-  assert.ok(movie.setup, "every movie needs an original scene");
+  assert.ok(movie.setup && movie.deed && movie.ending, `${movie.title}: needs a scene, a deed and an ending`);
+  assert.ok(!`${movie.setup} ${movie.deed} ${movie.ending}`.includes(movie.title), `${movie.title}: the story must not name the film`);
   assert.notEqual(forPractice(movie, () => 0), movie);
 });
-const legacyDecember = [
-  "Pirates of the Caribbean: The Curse of the Black Pearl (2003)", "Toy Story (1995)",
-  "Casablanca (1942)", "Knives Out (2019)", "The Lion King (1994)", "The Incredibles (2004)"
-];
-const expandedCycle = [
-  "Avengers: Age of Ultron (2015)", "Avengers: Infinity War (2018)", "Avengers: Endgame (2019)",
-  "Iron Man (2008)", "Iron Man 2 (2010)", "Iron Man 3 (2013)", "Fantastic Four (2005)",
-  "Fantastic Four: Rise of the Silver Surfer (2007)", "Fantastic Four (2015)", "The Fantastic Four: First Steps (2025)",
-  "Thor: Ragnarok (2017)", "Captain America: Civil War (2016)", "Black Panther (2018)", "Guardians of the Galaxy (2014)",
-  "Doctor Strange (2016)", "Ant-Man (2015)", "Spider-Man: Homecoming (2017)", "Jurassic Park (1993)",
-  "Star Wars: A New Hope (1977)", "The Princess Bride (1987)", "The Matrix (1999)", "The Fellowship of the Ring (2001)",
-  "Harry Potter and the Philosopher's Stone (2001)", "The Avengers (2012)", "Back to the Future (1985)", ...legacyDecember
-];
+
+const dateAt = index => new Date(Date.UTC(2027, 0, 1 + index)).toISOString().slice(0, 10);
+const cast = index => forDate(dateAt(index)).characters;
+rotations.forEach(({ order }) => assert.equal(new Set(order).size, order.length, "a film appears once per rotation"));
+assert.deepEqual([...rotations.at(-1).order].sort((a, b) => a - b), movies.map((_, index) => index), "the latest rotation includes every film");
+
+// Pinned so a change to the generator, seeds, difficulty or film order can't silently rewrite past cases.
+const pinned = {
+  "2027-01-01": "tricky 012010 400 021 520 001 011 200 Iron Man 2 (2010)",
+  "2027-01-03": "silent 012001 - 311 001 511 100 021 Doctor Strange (2016)",
+  "2027-01-07": "gentle 100021 321 511 500 120 220 221 The Princess Bride (1987)",
+  "2027-01-08": "tough 001021 320 220 100 200 510 210 Black Panther (2018)",
+  "2027-02-14": "silent 001120 300 320 121 511 221 - The Fellowship of the Ring (2001)"
+};
+const names = ["A", "B", "C", "D", "E", "F"];
+const everyLineup = solutions(Array(6).fill(null));
+const typesSeen = new Set();
 for (let index = 0; index < 365; index++) {
-  const date = new Date(Date.UTC(2026, 11, 25 + index)).toISOString().slice(0, 10);
-  const nextDate = new Date(Date.UTC(2026, 11, 26 + index)).toISOString().slice(0, 10);
-  const movie = forDate(date);
-  const expectedMovie = index < legacyDecember.length
-    ? legacyDecember[index] : expandedCycle[(index - legacyDecember.length) % expandedCycle.length];
-  assert.equal(`${movie.title} (${movie.year})`, expectedMovie, `${date}: the daily movie must not change`);
-  assert.notEqual(movie, forDate(nextDate), "consecutive days must have different movies");
-  const seed = `daily-v1-${date}`;
-  const puzzle = generate(seed);
-  assert.deepEqual(generate(seed), puzzle, "daily cases must be deterministic");
-  assert.deepEqual(solutions(puzzle.clues), [puzzle.answer], "each case must have exactly one solution");
-  assert.deepEqual(puzzle.answer.slice().sort((a, b) => a - b), [0, 0, 0, 1, 1, 2]);
-  puzzle.clues.forEach((clue, speaker) => assert.notEqual(clue.target, speaker));
-  if (index % 30 === 0) {
-    explain(puzzle.clues, puzzle.answer).forEach((alternatives, suspect) => {
-      assert.equal(alternatives.length, 2);
-      alternatives.forEach(({ role, counts }) => {
-        assert.notEqual(role, puzzle.answer[suspect]);
-        counts.forEach((count, clueCount) => {
-          assert.equal(count, solutions(puzzle.clues.slice(0, clueCount)).filter(candidate => candidate[suspect] === role).length);
-          if (clueCount < counts.length - 1) assert.ok(count > 0);
-        });
-        assert.equal(counts[counts.length - 1], 0);
-      });
-    });
+  const date = dateAt(index);
+  for (const ahead of [1, 2]) {
+    assert.ok(!cast(index).some(name => cast(index + ahead).includes(name)), `${date}: a character returns within two days`);
   }
+  const type = typeForDate(date);
+  typesSeen.add(type);
+  assert.equal(type === "silent", new Date(`${date}T00:00:00Z`).getUTCDay() === 0, "the Silent Suspect is Sunday's case");
+  const seed = `daily-v2-${date}`;
+  const puzzle = generate(seed, type);
+  const { clues, answer } = puzzle;
+  if (pinned[date]) {
+    const text = clues.map(clue => clue ? `${clue.target}${clue.role}${Number(clue.is)}` : "-").join(" ");
+    assert.equal(`${type} ${answer.join("")} ${text} ${movieKey(forDate(date))}`, pinned[date], `${date}: published cases must not change`);
+  }
+  assert.deepEqual(generate(seed, type), puzzle, "daily cases must be deterministic");
+  assert.deepEqual(solutions(clues), [answer], "each case must have exactly one solution");
+  assert.ok(validCounts(answer));
+  const spoken = clues.filter(Boolean);
+  assert.equal(spoken.length, type === "silent" ? 5 : 6);
+  assert.equal(new Set(spoken.map(clue => JSON.stringify(clue))).size, spoken.length, `${date}: no repeated statements`);
+  clues.forEach((clue, speaker) => assert.notEqual(clue?.target, speaker));
+  explain(clues, answer, names).forEach(({ role, truthful, reason }, speaker) => {
+    assert.equal(role, answer[speaker]);
+    if (!clues[speaker]) return assert.equal(truthful, null);
+    const aboutCriminal = answer[clues[speaker].target] === 1;
+    assert.equal(truthful, role === 0 || (role === 2 && !aboutCriminal), "the verdict must match the speaker's role");
+    assert.equal(reason.includes(" is actually "), !truthful);
+  });
+  everyLineup.forEach(guess => assert.equal(clash(clues, guess, names) === null, String(guess) === String(answer), "every wrong line-up can be explained"));
+  const ideas = walkthrough(clues, names).filter(line => typeof line === "object");
+  assert.equal(ideas.length, TYPES[type].whatIfs, `${date}: the walkthrough matches the difficulty tag`);
+  assert.ok(ideas.every(({ steps, so }) => steps.length && so));
 }
+assert.deepEqual([...typesSeen].sort(), Object.keys(TYPES).sort());
+assert.equal(clash([{ target: 1, role: 0, is: true }, null], [2, 1], ["Ann", "Bob"]), null, "an accomplice may lie about a criminal");
+assert.equal(clash([{ target: 1, role: 1, is: true }, null], [2, 1], ["Ann", "Bob"]),
+  "If Ann is an accomplice and Bob is a criminal, Ann's “Bob is a criminal” would be true, but accomplices lie about criminals.");
+
+const explained = explain([
+  { target: 1, role: 1, is: true }, { target: 0, role: 0, is: false }, { target: 1, role: 1, is: false }
+], [0, 1, 2], ["Bob", "Helen", "Dash"]).map(({ reason }) => reason);
+assert.deepEqual(explained, [
+  "",
+  "Bob is actually innocent.",
+  "Helen is actually a criminal."
+]);
 movies.forEach(movie => {
   for (let seed = 0; seed < 25; seed++) {
     const options = movieOptions(movie, randomFor(`movie-${seed}`));
@@ -123,4 +147,71 @@ movies.forEach(movie => {
     });
   }
 });
-console.log(`Checked ${movies.length} casts, avatar categories and expressions, and 365 unchanged daily movie selections with unique puzzle solutions and correct role counts.`);
+
+const page = require("node:fs").readFileSync(`${__dirname}/index.html`, "utf8");
+const assets = [...page.matchAll(/(?:src|href)="([\w-]+\.(?:js|css))(?:\?v=(\d+))?"/g)];
+assert.equal(assets.length, 6);
+assert.ok(assets[0][2] && assets.every(([, , version]) => version === assets[0][2]), "every script and stylesheet link needs the same ?v= number");
+
+function fakeStorage(entries = {}, { full = false } = {}) {
+  const data = new Map(Object.entries(entries));
+  return {
+    data,
+    get length() { return data.size; },
+    key: index => [...data.keys()][index],
+    getItem: key => data.has(key) ? data.get(key) : null,
+    setItem(key, value) {
+      if (full) throw new Error("full");
+      data.set(key, value);
+    },
+    removeItem: key => data.delete(key)
+  };
+}
+const win = (extra = {}) => ({ seconds: 60, attempts: 0, movie: "X", late: false, ...extra });
+{
+  const storage = fakeStorage();
+  const tabA = create(storage);
+  const tabB = create(storage);
+  tabA.setCase("2027-01-02", newCase("2027-01-02"));
+  tabA.addWin("2027-01-02", win());
+  tabB.setCase("2027-01-02", newCase("2027-01-02"));
+  tabB.addWin("2027-01-02", win({ attempts: 9 }));
+  assert.equal(tabB.getWin("2027-01-02").attempts, 0, "a stale tab can't replace a win");
+}
+{
+  const storage = fakeStorage({
+    "daily-suspects-v2:win:2027-01-01": "{oops",
+    "daily-suspects-v2:win:2027-01-02": JSON.stringify(win()),
+    "daily-suspects-v2:case:2027-01-03": JSON.stringify({ ...newCase("2027-01-03"), notes: 7, tries: [[9]], movieGuesses: null }),
+    "daily-suspects-v2:case:2027-01-04": JSON.stringify({ guesses: 5 })
+  });
+  const store = create(storage);
+  assert.deepEqual(Object.keys(store.wins()), ["2027-01-02"], "one damaged win doesn't hide the others");
+  assert.equal(storage.data.get("daily-suspects-v2:damaged:win:2027-01-01"), "{oops", "damaged data is kept aside");
+  assert.deepEqual(store.getCase("2027-01-03"), newCase("2027-01-03"), "damaged extras fall back to empty");
+  assert.equal(store.getCase("2027-01-04"), null);
+}
+for (const storage of [null, fakeStorage({}, { full: true })]) {
+  const store = create(storage);
+  store.addWin("2027-01-02", win());
+  assert.equal(store.available, false);
+  assert.deepEqual(Object.keys(store.wins()), ["2027-01-02"], "play continues in memory when saving fails");
+}
+{
+  const store = create(fakeStorage({ "daily-suspects-v1": JSON.stringify({
+    history: { "2026-12-31": { seconds: 5, attempts: 1, movie: "X" }, "2027-01-01": { seconds: 5, attempts: 1 }, bad: null },
+    collection: { "Iron Man (2008)": true }
+  }) }));
+  store.importLegacy("2027-01-01");
+  assert.deepEqual(Object.keys(store.wins()), ["2026-12-31"], "today's old case isn't imported, because today's case is new");
+  assert.ok(store.hasCard("Iron Man (2008)"));
+}
+assert.ok(countsTowardStreak("2027-01-31", "2027-01-31", "2027-02-01"), "finishing the next UTC day counts");
+assert.ok(!countsTowardStreak("2027-01-31", "2027-01-31", "2027-02-02"));
+assert.ok(!countsTowardStreak("2027-01-31", "2027-02-01", "2027-02-01"), "a case first opened late doesn't count");
+const run = { "2027-01-01": win(), "2027-01-02": win(), "2027-01-03": win({ late: true }) };
+assert.deepEqual(streaks(run, "2027-01-03"), { current: 2, longest: 2 });
+assert.deepEqual(streaks(run, "2027-01-04"), { current: 0, longest: 2 }, "a late win doesn't extend a streak");
+assert.equal(streaks(run, "2027-01-04", true).current, 2, "the streak waits while yesterday's case can still count");
+
+console.log(`Checked ${movies.length} films, 365 daily cases with unique solutions, miss explanations, walkthroughs, saves and streaks.`);
